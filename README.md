@@ -338,17 +338,23 @@ Common_FormContainer response = client.Backend().Identity().getForm("class");
 // Updates an existing identity.
 Common_Message response = client.Backend().Identity().update("identity_id", new Backend_IdentityUpdate());
 
-// Returns a specific log.
-Backend_Log response = client.Backend().Log().get("log_id");
-
-// Returns a paginated list of logs.
-Backend_LogCollection response = client.Backend().Log().getAll(1, 1, "search", "from", "to", 1, 1, 1, "ip", "userAgent", "method", "path", "header", "body");
+// Returns a specific error.
+Backend_LogError response = client.Backend().Log().Error().get("error_id");
 
 // Returns a paginated list of log errors.
-Backend_LogErrorCollection response = client.Backend().Log().getAllErrors(1, 1, "search");
+Backend_LogErrorCollection response = client.Backend().Log().Error().getAll(1, 1, "search");
 
-// Returns a specific error.
-Backend_LogError response = client.Backend().Log().getError("error_id");
+// Returns a specific log message.
+Backend_LogError response = client.Backend().Log().Message().get("message_id");
+
+// Returns a paginated list of log messages.
+Backend_LogErrorCollection response = client.Backend().Log().Message().getAll(1, 1, "search");
+
+// Returns a specific request log.
+Backend_LogRequest response = client.Backend().Log().Request().get("request_id");
+
+// Returns a paginated list of request logs.
+Backend_LogRequestCollection response = client.Backend().Log().Request().getAll(1, 1, "search", "from", "to", 1, 1, 1, "ip", "userAgent", "method", "path", "header", "body");
 
 // Returns a specific marketplace action.
 MarketplaceAction response = client.Backend().Marketplace().Action().get("user", "name");
